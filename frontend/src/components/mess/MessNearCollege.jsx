@@ -4,7 +4,6 @@ import { toast } from "react-hot-toast";
 import {
   FaUtensils,
   FaMapMarkerAlt,
-  FaStar,
   FaChevronRight,
 } from "react-icons/fa";
 import axios from "axios";
@@ -92,12 +91,6 @@ const MessNearCollege = () => {
                       <h3 className="font-extrabold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
                         {item.name}
                       </h3>
-                      <div className="flex items-center gap-1 text-amber-500">
-                        <FaStar size={12} />
-                        <span className="text-xs font-black text-slate-900">
-                          4.2
-                        </span>
-                      </div>
                     </div>
                     <p className="text-slate-400 text-xs flex items-center gap-1 font-bold mt-1">
                       <FaMapMarkerAlt size={10} className="text-slate-300" />
@@ -113,7 +106,7 @@ const MessNearCollege = () => {
                       <p className="text-xl font-black text-blue-600">
                         ₹{item.price}
                         <span className="text-[10px] text-slate-400 font-bold ml-1">
-                          /meal
+                          /mo
                         </span>
                       </p>
                     </div>

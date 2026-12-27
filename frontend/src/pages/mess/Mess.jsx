@@ -16,7 +16,6 @@ const Mess = () => {
   const location = useLocation();
 
   const [filter, setFilter] = useState("All");
-  const [filterGender, setFilterGender] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 15;
 
@@ -28,23 +27,13 @@ const Mess = () => {
       (filter === "Veg Only" && h.nonveg === false) ||
       (filter === "Non-Veg" && h.nonveg === true);
 
-    const matchesGender =
-      filterGender === "All" ||
-      (filterGender === "Boy's" && h.gender === "male") ||
-      (filterGender === "Girl's" && h.gender === "female");
-
-    return matchesFood && matchesGender;
+    return matchesFood;
   });
 
   const totalPages = Math.ceil(filteredMess.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredMess.slice(indexOfFirstItem, indexOfLastItem);
-
-  const handleGenderFilter = (val) => {
-    setFilterGender(val);
-    setCurrentPage(1);
-  };
 
   const handleFoodFilter = (val) => {
     setFilter(val);
@@ -81,21 +70,6 @@ const Mess = () => {
 
             <div className="flex flex-wrap gap-3 items-center w-full lg:w-auto">
               <div className="flex bg-slate-200/50 p-1 rounded-xl flex-1 md:flex-none">
-                {["All", "Boy's", "Girl's"].map((type) => (
-                  <button
-                    key={type}
-                    onClick={() => handleGenderFilter(type)}
-                    className={`flex-1 md:flex-none px-3 py-2 text-xs md:text-sm rounded-lg font-bold transition-all ${
-                      filterGender === type
-                        ? "bg-white shadow-sm text-blue-600"
-                        : "text-slate-500 hover:text-blue-500"
-                    }`}
-                  >
-                    {type}
-                  </button>
-                ))}
-              </div>
-              <div className="flex bg-slate-200/50 p-1 rounded-xl flex-1 md:flex-none">
                 {["All", "Veg Only", "Non-Veg"].map((type) => (
                   <button
                     key={type}
@@ -122,7 +96,7 @@ const Mess = () => {
                 <div className="relative aspect-4/3 overflow-hidden">
                   <img
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    src={mess.image[0]}
+                    src={mess.image?.[0]}
                     alt={mess.name}
                     loading="lazy"
                   />
@@ -167,17 +141,19 @@ const Mess = () => {
 
                   <div className="mt-auto pt-3 border-t border-slate-50 flex items-center justify-between gap-2">
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.preventDefault();
+                        e.stopPropagation();
                         window.location.href = `tel:${mess.phone}`;
                       }}
                       className="p-2.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-all active:scale-90"
                     >
                       <FaPhoneAlt size={14} />
                     </button>
-                    <button className="flex-1 bg-blue-600 text-white py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-blue-700 transition-all shadow-md active:scale-95">
+                    <span className="flex-1 text-center bg-blue-600 text-white py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-blue-700 transition-all shadow-md active:scale-95">
                       View Mess
-                    </button>
+                    </span>
                   </div>
                 </div>
               </Link>

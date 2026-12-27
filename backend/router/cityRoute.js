@@ -19,7 +19,7 @@ cityRoute.get("/:id/hostel", hostelInCity);
 cityRoute.get("/:id/pg", pgInCity);
 cityRoute.get("/:id/mess", messInCity);
 cityRoute.delete("/delete/:id", authSuper, removeCity);
-cityRoute.delete("/edit/:id", authSuper, editCity);
+cityRoute.patch("/edit/:id", authSuper, editCity);
 cityRoute.post("/add", authSuper, addCity);
 
 export default cityRoute;

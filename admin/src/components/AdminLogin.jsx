@@ -6,39 +6,36 @@ import AppContext from "@/contexts/AppContext";
 const AdminLogin = () => {
   const { backendUrl, setToken, setRole } = useContext(AppContext);
   const [email, setEmail] = useState("");
-  const [currentRole, setCurrentRole] = useState("");
+  const [currentRole, setCurrentRole] = useState("admin");
   const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
-    try {
-      if (currentRole === "admin") {
-        const response = await axios.post(`${backendUrl}/admin/login`, {
-          email,
-          password,
-        });
-        if (response.data.success) {
-          setToken(response.data.token);
-          setRole(response.data.role);
-        } else {
-          toast.error(response.data.message);
-        }
-      } else {
-        const response = await axios.post(`${backendUrl}/admin/super-login`, {
-          email,
-          password,
-        });
+    if (!backendUrl) {
+      toast.error("Backend URL is not configured");
+      return;
+    }
 
-        if (response.data.success) {
-          setToken(response.data.token);
-          setRole(response.data.role);
-        } else {
-          toast.error(response.data.message);
-        }
+    setSubmitting(true);
+    try {
+      const endpoint =
+        currentRole === "superadmin" ? "/admin/super-login" : "/admin/login";
+      const response = await axios.post(`${backendUrl}${endpoint}`, {
+        email,
+        password,
+      });
+
+      if (response.data.success) {
+        setToken(response.data.token);
+        setRole(response.data.role);
+      } else {
+        toast.error(response.data.message || "Invalid credentials");
       }
     } catch (error) {
-      console.log(error);
-      toast.error("Something is wrong");
+      toast.error(error.response?.data?.message || "Something went wrong");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -61,6 +58,7 @@ const AdminLogin = () => {
                 Email Address
               </label>
               <input
+                value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all sm:text-sm"
                 type="email"
@@ -73,6 +71,7 @@ const AdminLogin = () => {
                 Password
               </label>
               <input
+                value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="appearance-none relative block w-full px-4 py-3 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition-all sm:text-sm"
                 type="password"
@@ -83,10 +82,11 @@ const AdminLogin = () => {
           </div>
           <div>
             <button
-              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-all active:scale-[0.98]"
+              disabled={submitting}
+              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-black hover:bg-gray-800 disabled:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-all active:scale-[0.98]"
               type="submit"
             >
-              Sign In
+              {submitting ? "Signing In..." : "Sign In"}
             </button>
           </div>
           <div className="text-center">

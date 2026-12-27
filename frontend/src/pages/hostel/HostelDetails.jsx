@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import axios from "axios";
+import { toast } from "react-hot-toast";
 import AppContext from "@/contexts/AppContext";
 import PlaceMap from "@/components/PlaceMap";
 import {
@@ -11,7 +12,7 @@ import {
   FaDirections,
 } from "react-icons/fa";
 import Review from "@/components/Review";
-import { reviews } from "@/assets";
+import { getMapsUrl, getWhatsappUrl } from "@/utils/links";
 
 const HostelDetails = () => {
   const { id } = useParams();
@@ -39,9 +40,13 @@ const HostelDetails = () => {
     fetchHostel();
   }, [id, backendUrl]);
 
-  const openInMaps = (lng, lat) => {
-    const url = `https://www.google.com/maps?q=${lat},${lng}`;
-    window.open(url, "_blank");
+  const openInMaps = () => {
+    const url = getMapsUrl(hostel?.locations?.coordinates);
+    if (!url) {
+      toast.error("Location coordinates unavailable");
+      return;
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   if (localLoading)
@@ -148,14 +153,14 @@ const HostelDetails = () => {
             </div>
             <PlaceMap
               center={{
-                lng: hostel.locations.coordinates[0],
-                lat: hostel.locations.coordinates[1],
+                lng: hostel.locations?.coordinates?.[0],
+                lat: hostel.locations?.coordinates?.[1],
               }}
             />
           </div>
         </div>
       </div>
-      <Review reviews={reviews} />
+      <Review type="hostel" entityId={id} />
       <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-gray-200 p-4 z-50">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="hidden sm:block">
@@ -166,29 +171,27 @@ const HostelDetails = () => {
           </div>
           <div className="flex md:gap-3 gap-1 w-full sm:w-auto">
             <button
-              onClick={() =>
-                openInMaps(
-                  hostel.locations.coordinates[0],
-                  hostel.locations.coordinates[1]
-                )
-              }
+              onClick={openInMaps}
               className="flex text-white justify-center gap-2 items-center bg-blue-600 md:px-6 md:py-3 px-4 py-2 rounded-2xl font-medium md:font-bold hover:bg-blue-700"
             >
               <FaDirections /> <span>Directions</span>
             </button>
-            <Link
-              to={`tel:${hostel.phone}`}
+            <a
+              href={`tel:${hostel.phone}`}
               className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-gray-900 text-white md:px-6 md:py-3 px-4 py-2 rounded-2xl font-medium md:font-bold hover:bg-black transition-all"
             >
               <FaPhoneAlt /> Call Now
-            </Link>
-            <Link
-              to={`https://wa.me/${hostel.phone}`}
-              target="_blank"
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-green-500 text-white md:px-6 md:py-3 px-4 py-2 rounded-2xl font-medium md:font-bold hover:bg-green-600 transition-all"
-            >
-              <FaWhatsapp className="text-xl" /> WhatsApp
-            </Link>
+            </a>
+            {getWhatsappUrl(hostel.phone) && (
+              <a
+                href={getWhatsappUrl(hostel.phone)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-green-500 text-white md:px-6 md:py-3 px-4 py-2 rounded-2xl font-medium md:font-bold hover:bg-green-600 transition-all"
+              >
+                <FaWhatsapp className="text-xl" /> WhatsApp
+              </a>
+            )}
           </div>
         </div>
       </div>

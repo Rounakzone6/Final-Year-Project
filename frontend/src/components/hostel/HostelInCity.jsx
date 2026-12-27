@@ -50,7 +50,7 @@ const HostelInCity = () => {
               <Link
                 to={`/hostel/${hostel._id}`}
                 key={hostel._id}
-                className="w-64 h-80 snap-start group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
+                className="w-full snap-start group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col"
               >
                 <div className="relative h-48 overflow-hidden rounded-t-2xl">
                   <img
@@ -69,7 +69,7 @@ const HostelInCity = () => {
                       className={`text-[10px] font-bold ${
                         hostel.nonveg === true
                           ? "text-red-500"
-                          : "text-blue-600"
+                          : "text-green-600"
                       } uppercase tracking-wider`}
                     >
                       {hostel.nonveg === true ? "NON-VEG" : "PURE VEG"}
@@ -77,21 +77,18 @@ const HostelInCity = () => {
                   </div>
                 </div>
 
-                <div className="p-4">
+                <div className="p-4 flex flex-col grow">
                   <div className="flex justify-between items-start">
-                    <h3 className="font-bold text-gray-800 text-lg truncate w-40">
+                    <h3 className="font-bold text-gray-800 text-lg truncate">
                       {hostel.name}
                     </h3>
-                    <div className="flex items-center text-orange-500 text-sm font-bold">
-                      ★ 4.5
-                    </div>
                   </div>
 
                   <p className="text-sm text-gray-500 truncate mb-4">
                     near {hostel.college?.name || "Campus"}
                   </p>
 
-                  <div className="flex items-center justify-between mt-4">
+                  <div className="flex items-center justify-between mt-auto">
                     <div>
                       <p className="text-[10px] text-gray-400 uppercase font-bold tracking-tighter">
                         Starting from
@@ -103,7 +100,7 @@ const HostelInCity = () => {
                         </span>
                       </p>
                     </div>
-                    <button className="bg-gray-900 text-white p-2 rounded-lg group-hover:bg-blue-600 transition-colors">
+                    <span className="bg-gray-900 text-white p-2 rounded-lg group-hover:bg-blue-600 transition-colors">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="h-5 w-5"
@@ -118,7 +115,7 @@ const HostelInCity = () => {
                           d="M14 5l7 7m0 0l-7 7m7-7H3"
                         />
                       </svg>
-                    </button>
+                    </span>
                   </div>
                 </div>
               </Link>

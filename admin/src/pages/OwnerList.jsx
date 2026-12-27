@@ -28,6 +28,30 @@ const OwnerList = () => {
       if (res.data.success) {
         toast.success(res.data.message || "Owner removed successfully");
         setOwnerList((prev) => prev.filter((owner) => owner._id !== id));
+      } else {
+        toast.error(res.data.message || "Failed to remove owner");
+      }
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.message);
+    }
+  };
+
+  const verifyOwner = async (id) => {
+    try {
+      const res = await axios.patch(
+        `${backendUrl}/admin/verify/${id}`,
+        {},
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (res.data.success) {
+        toast.success(res.data.message || "Owner verified");
+        setOwnerList((prev) =>
+          prev.map((owner) =>
+            owner._id === id ? { ...owner, verified: true } : owner
+          )
+        );
+      } else {
+        toast.error(res.data.message || "Failed to verify owner");
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
@@ -110,7 +134,16 @@ const OwnerList = () => {
                     </div>
                   )}
                 </div>
-                <div className="hidden md:flex justify-end">
+                <div className="hidden md:flex justify-end items-center gap-2">
+                  {!owner.verified && (
+                    <button
+                      onClick={() => verifyOwner(owner._id)}
+                      className="p-3 text-emerald-600 hover:bg-emerald-50 rounded-xl transition-all"
+                      title="Verify Owner"
+                    >
+                      <FaCheckCircle size={16} />
+                    </button>
+                  )}
                   <button
                     onClick={() => removeowner(owner._id)}
                     className="p-3 text-slate-300 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"

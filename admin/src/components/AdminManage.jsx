@@ -6,7 +6,16 @@ import axios from "axios";
 import AppContext from "@/contexts/AppContext";
 
 const AdminManage = () => {
-  const { backendUrl, token, adminList, setAdminList } = useContext(AppContext);
+  const { backendUrl, token, role, adminList, setAdminList } =
+    useContext(AppContext);
+
+  if (role !== "superadmin") {
+    return (
+      <div className="p-8 text-center text-slate-500 font-semibold">
+        Access denied. Only super admins can manage administrator accounts.
+      </div>
+    );
+  }
 
   const removeAdmin = async (id) => {
     if (!window.confirm("Are you sure you want to remove this administrator?"))
@@ -69,7 +78,7 @@ const AdminManage = () => {
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
-                    {admin.name.charAt(0).toUpperCase()}
+                    {(admin.name || "?").charAt(0).toUpperCase()}
                   </div>
                   <p className="font-bold text-slate-800">{admin.name}</p>
                 </div>
@@ -78,7 +87,7 @@ const AdminManage = () => {
                 </p>
                 <div className="flex justify-end md:justify-center items-center gap-2 mt-4 md:mt-0">
                   <button
-                    onClick={() => toast.info("Edit feature coming soon")}
+                    onClick={() => toast("Edit feature coming soon")}
                     className="p-2.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
                     title="Edit Admin"
                   >

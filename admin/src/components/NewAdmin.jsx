@@ -9,7 +9,16 @@ const NewAdmin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const { token, backendUrl, loading, setLoading } = useContext(AppContext);
+  const { token, role, backendUrl, loading, setLoading, refreshAdmins } =
+    useContext(AppContext);
+
+  if (role !== "superadmin") {
+    return (
+      <div className="p-8 text-center text-slate-500 font-semibold">
+        Access denied. Only super admins can register new administrators.
+      </div>
+    );
+  }
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
@@ -28,6 +37,9 @@ const NewAdmin = () => {
         setName("");
         setEmail("");
         setPassword("");
+        await refreshAdmins();
+      } else {
+        toast.error(response.data.message || "Registration failed");
       }
     } catch (error) {
       const message = error.response?.data?.message || "Something went wrong";

@@ -1,6 +1,7 @@
 import express from "express";
 import authAdmin from "../middleware/authAdmin.js";
 import authSuper from "../middleware/authSuper.js";
+import upload from "../middleware/multer.js";
 import {
   collegeList,
   collegeDetails,
@@ -17,8 +18,8 @@ import {
 const collegeRoute = express.Router();
 
 collegeRoute.get("/", collegeList);
-collegeRoute.post("/add", addCollege);
-collegeRoute.patch("/update/:id", authAdmin, editCollege);
+collegeRoute.post("/add", authAdmin, addCollege);
+collegeRoute.patch("/update/:id", authAdmin, upload.single("image"), editCollege);
 collegeRoute.patch("/verify/:id", authSuper, verifyCollege);
 collegeRoute.patch("/unverify/:id", authSuper, unverifyCollege);
 collegeRoute.delete("/delete/:id", authAdmin, removeCollege);

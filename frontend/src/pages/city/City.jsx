@@ -4,7 +4,7 @@ import { FaMapMarkerAlt, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import AppContext from "@/contexts/AppContext";
 
 const City = () => {
-  const { loading, cityList } = useContext(AppContext);
+  const { loading, cityList, stateList } = useContext(AppContext);
   const location = useLocation();
 
   const [filter, setFilter] = useState("All");
@@ -13,23 +13,19 @@ const City = () => {
 
   const isMainPage = location.pathname === "/city";
 
-  const states = [
-    "All",
-    "Uttar Pradesh",
-    "New Delhi",
-    "Maharastra",
-    "Bihar",
-    "Karnataka",
-    "Tamil Nadu",
-    "Haryana",
-    "Telangana",
-    "Kerala",
-    "West Bengal",
-    "Assam",
-  ];
+  const dynamicStates =
+    stateList.length > 0
+      ? stateList.map((state) => state.name).filter(Boolean)
+      : Array.from(
+          new Set(cityList.map((city) => city.state?.name).filter(Boolean))
+        );
+  const states = ["All", ...dynamicStates];
 
   const filteredCity = cityList.filter((city) => {
-    return filter === "All" || city.state?.name === filter;
+    return (
+      filter === "All" ||
+      city.state?.name?.toLowerCase() === filter.toLowerCase()
+    );
   });
 
   const totalPages = Math.ceil(filteredCity.length / itemsPerPage);
@@ -57,7 +53,7 @@ const City = () => {
               Explore Cities
             </h1>
 
-            <div className="mt-4 flex overflow-x-hidden no-scrollbar pb-2 -mx-2 px-2">
+            <div className="mt-4 flex overflow-x-auto no-scrollbar pb-2 -mx-2 px-2">
               <div className="flex gap-2">
                 {states.map((type) => (
                   <button

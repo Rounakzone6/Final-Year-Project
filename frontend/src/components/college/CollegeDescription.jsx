@@ -1,16 +1,23 @@
-import { Link, useOutletContext } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
+import { toast } from "react-hot-toast";
 import { FaDirections, FaPhoneAlt } from "react-icons/fa";
 import { FaEarthAsia, FaLocationDot } from "react-icons/fa6";
+import { getMapsUrl, getSafeWebsiteUrl } from "@/utils/links";
 
 const CollegeDescription = () => {
   const { college } = useOutletContext();
 
-  const openInMaps = (lng, lat) => {
-    const url = `https://www.google.com/maps?q=${lat},${lng}`;
-    window.open(url, "_blank");
+  const openInMaps = () => {
+    const url = getMapsUrl(college?.locations?.coordinates);
+    if (!url) {
+      toast.error("Location coordinates unavailable");
+      return;
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   if (!college) return null;
+  const safeWebsiteUrl = getSafeWebsiteUrl(college.url);
 
   return (
     <div className="my-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -63,29 +70,22 @@ const CollegeDescription = () => {
         </div>
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <button
-            onClick={() =>
-              openInMaps(
-                college.locations?.coordinates?.[0],
-                college.locations?.coordinates?.[1]
-              )
-            }
+            onClick={openInMaps}
             className="flex-1 flex gap-2 justify-center items-center bg-blue-600 text-white px-6 py-4 rounded-2xl hover:bg-blue-700 transition-all font-bold uppercase text-[11px] tracking-widest"
           >
             <FaDirections size={18} /> Directions
           </button>
 
-          <Link
-            to={
-              college.url?.startsWith("http")
-                ? college.url
-                : `https://${college.url}`
-            }
-            target="_blank"
-            rel="noreferrer"
-            className="flex-1 flex gap-2 justify-center items-center bg-slate-100 text-slate-900 px-6 py-4 rounded-2xl hover:bg-slate-200 transition-all font-bold uppercase text-[11px] tracking-widest"
-          >
-            <FaEarthAsia size={18} /> Website
-          </Link>
+          {safeWebsiteUrl && (
+            <a
+              href={safeWebsiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex gap-2 justify-center items-center bg-slate-100 text-slate-900 px-6 py-4 rounded-2xl hover:bg-slate-200 transition-all font-bold uppercase text-[11px] tracking-widest"
+            >
+              <FaEarthAsia size={18} /> Website
+            </a>
+          )}
         </div>
       </div>
     </div>

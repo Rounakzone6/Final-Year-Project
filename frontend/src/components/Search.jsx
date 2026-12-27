@@ -98,12 +98,11 @@ const Search = () => {
       <div style={{ flex: 1 }}>
         <Map
           defaultZoom={15}
-          center={mapCenter}
+          defaultCenter={mapCenter || { lat: 26.8467, lng: 80.9462 }}
+          center={mapCenter || undefined}
           mapId={mapId}
-          // gestureHandling="greedy"
-          // disableDefaultUI
         >
-          <AdvancedMarker position={mapCenter} />
+          {mapCenter && <AdvancedMarker position={mapCenter} />}
         </Map>
       </div>
     </div>

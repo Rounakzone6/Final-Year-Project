@@ -15,7 +15,7 @@ import {
 } from "react-icons/fa";
 
 const Mess = () => {
-  const { token, loading, messList, setmessList, backendUrl } =
+  const { token, loading, messList, setMessList, backendUrl } =
     useContext(AppContext);
 
   const removemess = async (id) => {
@@ -27,16 +27,22 @@ const Mess = () => {
       });
       if (res.data.success) {
         toast.success("Mess service removed successfully");
-        setmessList((prev) => prev.filter((mess) => mess._id !== id));
+        setMessList((prev) => prev.filter((mess) => mess._id !== id));
+      } else {
+        toast.error(res.data.message || "Failed to remove mess");
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
     }
   };
 
-  const openInMaps = (lng, lat) => {
-    const url = `https://www.google.com/maps?q=${lat},${lng}`;
-    window.open(url, "_blank");
+  const openInMaps = (coordinates) => {
+    if (!Array.isArray(coordinates) || coordinates.length < 2) {
+      toast.error("Coordinates unavailable");
+      return;
+    }
+    const url = `https://www.google.com/maps?q=${coordinates[1]},${coordinates[0]}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -141,12 +147,7 @@ const Mess = () => {
                 </div>
                 <div className="w-full md:w-auto mt-3 md:mt-0 flex justify-center">
                   <button
-                    onClick={() =>
-                      openInMaps(
-                        mess.locations.coordinates[0],
-                        mess.locations.coordinates[1]
-                      )
-                    }
+                    onClick={() => openInMaps(mess.locations?.coordinates)}
                     className="w-full md:w-auto flex items-center justify-center gap-2 p-3 text-orange-500 bg-orange-50 md:bg-transparent md:text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all"
                   >
                     <FaDirections size={20} />

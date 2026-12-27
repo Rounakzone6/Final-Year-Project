@@ -4,7 +4,8 @@ import axios from "axios";
 import AppContext from "@/contexts/AppContext";
 
 const AddMess = () => {
-  const { loading, setLoading, backendUrl, token } = useContext(AppContext);
+  const { loading, setLoading, backendUrl, token, refreshData } =
+    useContext(AppContext);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -53,6 +54,7 @@ const AddMess = () => {
           img2: "",
           img3: "",
         });
+        await refreshData();
       } else {
         toast.error(res.data.message);
       }

@@ -21,7 +21,7 @@ const College = () => {
   const isMainPage = location.pathname === "/college";
 
   const filteredColleges = collegeList.filter((college) =>
-    college.name.toLowerCase().includes(searchTerm.toLowerCase())
+    (college.name || "").toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalPages = Math.ceil(filteredColleges.length / itemsPerPage);
@@ -114,9 +114,9 @@ const College = () => {
                               <FaPhoneAlt size={10} className="text-blue-500" />
                               {college.phone}
                             </p>
-                            <button className="mt-2 w-full py-2 bg-blue-50 text-blue-600 text-xs md:text-sm rounded-xl font-bold group-hover:bg-blue-600 group-hover:text-white transition-all active:scale-95">
+                            <span className="mt-2 block w-full py-2 text-center bg-blue-50 text-blue-600 text-xs md:text-sm rounded-xl font-bold group-hover:bg-blue-600 group-hover:text-white transition-all active:scale-95">
                               View details
-                            </button>
+                            </span>
                           </div>
                         </div>
                       </Link>

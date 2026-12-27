@@ -32,15 +32,21 @@ const College = () => {
       if (res.data.success) {
         toast.success("College removed successfully");
         setCollegeList((prev) => prev.filter((college) => college._id !== id));
+      } else {
+        toast.error(res.data.message || "Failed to remove college");
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
     }
   };
 
-  const openInMaps = (lng, lat) => {
-    const url = `https://www.google.com/maps?q=${lat},${lng}`;
-    window.open(url, "_blank");
+  const openInMaps = (coordinates) => {
+    if (!Array.isArray(coordinates) || coordinates.length < 2) {
+      toast.error("Coordinates unavailable");
+      return;
+    }
+    const url = `https://www.google.com/maps?q=${coordinates[1]},${coordinates[0]}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -120,29 +126,28 @@ const College = () => {
                   <p className="text-sm font-medium">{college.phone}</p>
                 </div>
                 <div className="mt-2 md:mt-0 flex gap-10">
-                  <a
-                    href={
-                      college.url.startsWith("http")
-                        ? college.url
-                        : `https://${college.url}`
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-500 bg-blue-50 md:bg-transparent px-3 py-1.5 md:p-0 rounded-lg font-bold text-xs uppercase tracking-wide group"
-                  >
-                    <FaEarthAsia /> Website
-                    <FaExternalLinkAlt
-                      size={10}
-                      className="hidden md:block opacity-0 group-hover:opacity-100"
-                    />
-                  </a>
+                  {college.url ? (
+                    <a
+                      href={
+                        college.url.startsWith("http")
+                          ? college.url
+                          : `https://${college.url}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-blue-500 bg-blue-50 md:bg-transparent px-3 py-1.5 md:p-0 rounded-lg font-bold text-xs uppercase tracking-wide group"
+                    >
+                      <FaEarthAsia /> Website
+                      <FaExternalLinkAlt
+                        size={10}
+                        className="hidden md:block opacity-0 group-hover:opacity-100"
+                      />
+                    </a>
+                  ) : (
+                    <span className="text-xs text-slate-400">N/A</span>
+                  )}
                   <button
-                    onClick={() =>
-                      openInMaps(
-                        college.locations.coordinates[0],
-                        college.locations.coordinates[1]
-                      )
-                    }
+                    onClick={() => openInMaps(college.locations?.coordinates)}
                     className="w-full md:hidden flex items-center justify-center gap-2 bg-emerald-50 text-emerald-600 px-4 py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition-all font-bold text-xs"
                   >
                     <FaDirections size={16} /> <span>Directions</span>
@@ -150,12 +155,7 @@ const College = () => {
                 </div>
                 <div className="hidden md:block">
                   <button
-                    onClick={() =>
-                      openInMaps(
-                        college.locations.coordinates[0],
-                        college.locations.coordinates[1]
-                      )
-                    }
+                    onClick={() => openInMaps(college.locations?.coordinates)}
                     className="w-full md:w-auto flex items-center justify-center gap-2 bg-emerald-50 text-emerald-600 px-4 py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition-all font-bold text-xs"
                   >
                     <FaDirections size={16} /> <span>Directions</span>

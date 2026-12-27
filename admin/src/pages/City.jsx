@@ -13,7 +13,7 @@ import {
 } from "react-icons/fa";
 
 const City = () => {
-  const { token, role, loading, backendUrl, cityList, setCities } =
+  const { token, role, loading, backendUrl, cityList, setCityList } =
     useContext(AppContext);
 
   const removeCity = async (id) => {
@@ -32,7 +32,9 @@ const City = () => {
       });
       if (response.data.success) {
         toast.success(response.data.message);
-        setCities((prev) => prev.filter((city) => city._id !== id));
+        setCityList((prev) => prev.filter((city) => city._id !== id));
+      } else {
+        toast.error(response.data.message || "Failed to delete city");
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);

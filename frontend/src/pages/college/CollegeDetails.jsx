@@ -5,7 +5,6 @@ import { FaGraduationCap, FaMapMarkerAlt, FaCompass } from "react-icons/fa";
 import AppContext from "@/contexts/AppContext";
 import PlaceMap from "@/components/PlaceMap";
 import Review from "@/components/Review";
-import { reviews } from "@/assets";
 
 const CollegeDetails = () => {
   const { id } = useParams();
@@ -98,7 +97,7 @@ const CollegeDetails = () => {
         <Outlet context={{ college }} />
       </main>
 
-      <Review reviews={reviews} />
+      <Review type="college" entityId={id} />
 
       <section className="mt-12">
         <div className="flex items-center gap-2 mb-4">
@@ -111,8 +110,8 @@ const CollegeDetails = () => {
           </div>
           <PlaceMap
             center={{
-              lng: college.locations.coordinates[0],
-              lat: college.locations.coordinates[1],
+              lng: college.locations?.coordinates?.[0],
+              lat: college.locations?.coordinates?.[1],
             }}
           />
         </div>

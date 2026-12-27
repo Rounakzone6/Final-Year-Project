@@ -4,6 +4,8 @@ import {
   FaPhoneAlt,
   FaChevronLeft,
   FaChevronRight,
+  FaUniversity,
+  FaMapMarkerAlt,
 } from "react-icons/fa";
 import AppContext from "@/contexts/AppContext";
 import CityListInHostelPage from "@/components/city/CityListInHostelPage";
@@ -121,7 +123,7 @@ const Hostel = () => {
                 <div className="relative aspect-4/3 overflow-hidden">
                   <img
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    src={hostel.image[0]}
+                    src={hostel.image?.[0]}
                     alt={hostel.name}
                     loading="lazy"
                   />
@@ -164,17 +166,19 @@ const Hostel = () => {
 
                   <div className="flex items-center justify-between gap-2">
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.preventDefault();
+                        e.stopPropagation();
                         window.location.href = `tel:${hostel.phone}`;
                       }}
                       className="p-2.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-all active:scale-90"
                     >
                       <FaPhoneAlt size={14} />
                     </button>
-                    <button className="flex-1 bg-blue-600 text-white py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-100 active:scale-95">
+                    <span className="flex-1 text-center bg-blue-600 text-white py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-100 active:scale-95">
                       View Rooms
-                    </button>
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -230,8 +234,5 @@ const Hostel = () => {
     </>
   );
 };
-
-const FaUniversity = (props) => <span {...props}>🎓</span>;
-const FaMapMarkerAlt = (props) => <span {...props}>📍</span>;
 
 export default Hostel;

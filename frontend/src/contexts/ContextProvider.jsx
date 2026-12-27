@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import axios from "axios";
@@ -23,32 +23,42 @@ const ContextProvider = (props) => {
     const loadData = async () => {
       setLoading(true);
       try {
+        const results = await Promise.allSettled([
+          axios.get(`${backendUrl}/state`),
+          axios.get(`${backendUrl}/city`),
+          axios.get(`${backendUrl}/college`),
+          axios.get(`${backendUrl}/hostel`),
+          axios.get(`${backendUrl}/pg`),
+          axios.get(`${backendUrl}/mess`),
+        ]);
+
         const [stateRes, cityRes, collegeRes, hostelRes, pgRes, messRes] =
-          await Promise.all([
-            axios.get(`${backendUrl}/state`),
-            axios.get(`${backendUrl}/city`),
-            axios.get(`${backendUrl}/college`),
-            axios.get(`${backendUrl}/hostel`),
-            axios.get(`${backendUrl}/pg`),
-            axios.get(`${backendUrl}/mess`),
-          ]);
-        if (stateRes.data.success) {
-          setStateList(stateRes.data.states);
+          results;
+
+        if (stateRes.status === "fulfilled" && stateRes.value.data.success) {
+          setStateList(stateRes.value.data.states);
         }
-        if (cityRes.data.success) {
-          setCityList(cityRes.data.cities);
+        if (cityRes.status === "fulfilled" && cityRes.value.data.success) {
+          setCityList(cityRes.value.data.cities);
         }
-        if (collegeRes.data.success) {
-          setCollegeList(collegeRes.data.colleges);
+        if (
+          collegeRes.status === "fulfilled" &&
+          collegeRes.value.data.success
+        ) {
+          setCollegeList(collegeRes.value.data.colleges);
         }
-        if (hostelRes.data.success) {
-          setHostelList(hostelRes.data.hostels);
+        if (hostelRes.status === "fulfilled" && hostelRes.value.data.success) {
+          setHostelList(hostelRes.value.data.hostels);
         }
-        if (pgRes.data.success) {
-          setPgList(pgRes.data.pgs);
+        if (pgRes.status === "fulfilled" && pgRes.value.data.success) {
+          setPgList(pgRes.value.data.pgs);
         }
-        if (messRes.data.success) {
-          setMessList(messRes.data.mess);
+        if (messRes.status === "fulfilled" && messRes.value.data.success) {
+          setMessList(messRes.value.data.mess);
+        }
+
+        if (results.some((item) => item.status === "rejected")) {
+          toast.error("Some listings could not be loaded right now.");
         }
       } catch (error) {
         toast.error(error.message);
@@ -92,7 +102,7 @@ const ContextProvider = (props) => {
       hostelList,
       pgList,
       messList,
-    ],
+    ]
   );
 
   return (

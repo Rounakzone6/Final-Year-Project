@@ -12,18 +12,19 @@ const OwnerRequest = () => {
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
-    if (!name || !phone) {
+    const cleanedPhone = phone.replace(/\D/g, "");
+    if (!name.trim() || !cleanedPhone) {
       return toast.error("Please fill in all details");
     }
-    if (phone.length < 10) {
-      return toast.error("Please enter a valid phone number");
+    if (cleanedPhone.length < 10) {
+      return toast.error("Please enter a valid 10-digit phone number");
     }
 
     try {
       setLoading(true);
       const res = await axios.post(`${backendUrl}/owner/request`, {
-        name,
-        phone,
+        name: name.trim(),
+        phone: cleanedPhone,
       });
 
       if (res.data.success) {

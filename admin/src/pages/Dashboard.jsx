@@ -49,6 +49,41 @@ const Dashboard = () => {
     maintainAspectRatio: false,
   };
 
+  const pendingOwners = ownerList.filter((owner) => !owner.verified).length;
+  const pendingListings =
+    collegeList.filter((item) => !item.isVerified).length +
+    hostelList.filter((item) => !item.isVerified).length +
+    pgList.filter((item) => !item.isVerified).length +
+    messList.filter((item) => !item.isVerified).length;
+
+  const downloadReport = () => {
+    const report = {
+      generatedAt: new Date().toISOString(),
+      totals: {
+        states: stateList.length,
+        cities: cityList.length,
+        colleges: collegeList.length,
+        hostels: hostelList.length,
+        pgs: pgList.length,
+        messes: messList.length,
+        ownerRequests: ownerList.length,
+        pendingOwnerRequests: pendingOwners,
+        pendingListings,
+      },
+    };
+    const blob = new Blob([JSON.stringify(report, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `nestify-report-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
   const items = [
     {
       text: "States",
@@ -87,10 +122,16 @@ const Dashboard = () => {
       textColor: "text-gray-600",
     },
     {
-      text: "Pending",
-      data: ownerList.length,
+      text: "Pending Owners",
+      data: pendingOwners,
       accent: "border-b-red-500",
       textColor: "text-red-600",
+    },
+    {
+      text: "Unverified Listings",
+      data: pendingListings,
+      accent: "border-b-amber-500",
+      textColor: "text-amber-600",
     },
   ];
 
@@ -137,12 +178,17 @@ const Dashboard = () => {
           <div className="space-y-5">
             <StatRow label="States" value={stateList.length} />
             <StatRow label="Cities" value={cityList.length} />
-            <StatRow label="Requests" value={ownerList.length} highlight />
+            <StatRow label="Pending Owners" value={pendingOwners} highlight />
+            <StatRow label="Unverified Listings" value={pendingListings} highlight />
             {role === "superadmin" && (
               <StatRow label="Admins" value={adminList?.length || 0} />
             )}
           </div>
-          <button className="mt-8 w-full py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all active:scale-95">
+          <button
+            type="button"
+            onClick={downloadReport}
+            className="mt-8 w-full py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-all active:scale-95"
+          >
             Download Report
           </button>
         </div>

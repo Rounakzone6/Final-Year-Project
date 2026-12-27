@@ -2,6 +2,13 @@ import jwt from "jsonwebtoken";
 
 const authSuper = (req, res, next) => {
   try {
+    if (!process.env.JWT_SECRET || !process.env.SUPER_ADMIN_EMAIL) {
+      return res.status(500).json({
+        success: false,
+        message: "Super admin authentication is not configured",
+      });
+    }
+
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
@@ -22,7 +29,7 @@ const authSuper = (req, res, next) => {
     }
     req.superAdmin = decoded;
     next();
-  } catch (error) {
+  } catch {
     return res.status(401).json({
       success: false,
       message: "Invalid or expired token",

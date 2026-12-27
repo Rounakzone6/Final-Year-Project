@@ -1,4 +1,5 @@
 import express from "express";
+import authAdmin from "../middleware/authAdmin.js";
 import upload from "../middleware/multer.js";
 import { collegeAdd } from "../controller/collegeController.js";
 import { hostelAdd } from "../controller/hostelController.js";
@@ -11,8 +12,8 @@ import {
 
 const contributeRoute = express.Router();
 
-contributeRoute.get("/", contribution);
-contributeRoute.get("/count", contributionCount);
+contributeRoute.get("/", authAdmin, contribution);
+contributeRoute.get("/count", authAdmin, contributionCount);
 contributeRoute.post("/college/add", upload.single("image"), collegeAdd);
 contributeRoute.post("/hostel/add", upload.array("image", 3), hostelAdd);
 contributeRoute.post("/pg/add", upload.array("image", 3), pgAdd);

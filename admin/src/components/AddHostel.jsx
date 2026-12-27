@@ -4,7 +4,8 @@ import axios from "axios";
 import AppContext from "@/contexts/AppContext";
 
 const AddHostel = () => {
-  const { loading, setLoading, backendUrl, token } = useContext(AppContext);
+  const { loading, setLoading, backendUrl, token, refreshData } =
+    useContext(AppContext);
   const [formData, setFormData] = useState({
     name: "",
     gender: "male",
@@ -54,6 +55,9 @@ const AddHostel = () => {
           img2: "",
           img3: "",
         });
+        await refreshData();
+      } else {
+        toast.error(res.data.message || "Failed to add hostel");
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);

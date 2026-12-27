@@ -27,7 +27,7 @@ const PgNearCollege = () => {
         setLocalLoading(true);
         const response = await axios.get(`${backendUrl}/college/${id}/pg`);
         if (response.data.success) {
-          setPgs(response.data.pgs || []);
+          setPgs(response.data.pgs || response.data.pg || []);
         }
       } catch (error) {
         toast.error("Error loading PG data");
@@ -49,7 +49,8 @@ const PgNearCollege = () => {
     const matchesGender =
       filterGender === "All" ||
       (filterGender === "Boy's" && h.gender === "male") ||
-      (filterGender === "Girl's" && h.gender === "female");
+      (filterGender === "Girl's" && h.gender === "female") ||
+      (filterGender === "Unisex" && h.gender === "unisex");
 
     return matchesFood && matchesGender;
   });
@@ -69,7 +70,7 @@ const PgNearCollege = () => {
 
         <div className="flex flex-wrap gap-4 items-center justify-start md:justify-start">
           <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200 shadow-sm">
-            {["All", "Boy's", "Girl's"].map((type) => (
+            {["All", "Boy's", "Girl's", "Unisex"].map((type) => (
               <button
                 key={type}
                 onClick={() => setFilterGender(type)}
@@ -115,7 +116,7 @@ const PgNearCollege = () => {
           {filteredPgs.length > 0 ? (
             filteredPgs.map((item) => (
               <Link
-                to={`/hostel/${item._id}`} 
+                to={`/pg/${item._id}`}
                 key={item._id}
                 className="group flex flex-col sm:flex-row bg-white rounded-4xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 overflow-hidden"
               >
@@ -147,8 +148,12 @@ const PgNearCollege = () => {
                       <div className="flex gap-1">
                         {item.gender === "male" ? (
                           <FaMars className="text-blue-500" size={14} />
-                        ) : (
+                        ) : item.gender === "female" ? (
                           <FaVenus className="text-pink-500" size={14} />
+                        ) : (
+                          <span className="text-[10px] font-bold text-slate-500 uppercase">
+                            Unisex
+                          </span>
                         )}
                       </div>
                     </div>

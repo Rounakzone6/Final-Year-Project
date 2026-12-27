@@ -31,7 +31,8 @@ const Pg = () => {
     const matchesGender =
       filterGender === "All" ||
       (filterGender === "Boy's" && h.gender === "male") ||
-      (filterGender === "Girl's" && h.gender === "female");
+      (filterGender === "Girl's" && h.gender === "female") ||
+      (filterGender === "Unisex" && h.gender === "unisex");
 
     return matchesFood && matchesGender;
   });
@@ -83,7 +84,7 @@ const Pg = () => {
 
             <div className="flex flex-wrap gap-3 items-center w-full lg:w-auto">
               <div className="flex bg-slate-200/50 p-1 rounded-xl flex-1 md:flex-none">
-                {["All", "Boy's", "Girl's"].map((type) => (
+                {["All", "Boy's", "Girl's", "Unisex"].map((type) => (
                   <button
                     key={type}
                     onClick={() => handleGenderFilter(type)}
@@ -125,7 +126,7 @@ const Pg = () => {
                 <div className="relative aspect-4/3 overflow-hidden">
                   <img
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    src={pg.image[0]}
+                    src={pg.image?.[0]}
                     alt={pg.name}
                     loading="lazy"
                   />
@@ -170,17 +171,19 @@ const Pg = () => {
 
                   <div className="flex items-center justify-between gap-2">
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.preventDefault();
+                        e.stopPropagation();
                         window.location.href = `tel:${pg.phone}`;
                       }}
                       className="p-2.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-all active:scale-90"
                     >
                       <FaPhoneAlt size={14} />
                     </button>
-                    <button className="flex-1 bg-blue-600 text-white py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-blue-700 transition-all shadow-md active:scale-95">
+                    <span className="flex-1 text-center bg-blue-600 text-white py-2 rounded-xl text-xs md:text-sm font-bold hover:bg-blue-700 transition-all shadow-md active:scale-95">
                       View Rooms
-                    </button>
+                    </span>
                   </div>
                 </div>
               </Link>

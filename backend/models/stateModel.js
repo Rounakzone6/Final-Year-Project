@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const stateSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true },
+    name: { type: String, required: true, unique: true, trim: true },
     cities: [{ type: mongoose.Schema.Types.ObjectId, ref: "city" }],
   },
   { timestamps: true }

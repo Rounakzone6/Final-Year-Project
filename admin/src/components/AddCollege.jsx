@@ -4,7 +4,8 @@ import axios from "axios";
 import AppContext from "@/contexts/AppContext";
 
 const AddCollege = () => {
-  const { loading, setLoading, backendUrl, token } = useContext(AppContext);
+  const { loading, setLoading, backendUrl, token, refreshData } =
+    useContext(AppContext);
   const [formData, setFormData] = useState({
     name: "",
     city: "",
@@ -46,6 +47,7 @@ const AddCollege = () => {
           address: "",
           image: "",
         });
+        await refreshData();
       } else {
         toast.error(res.data.message);
       }
@@ -112,6 +114,7 @@ const AddCollege = () => {
                 value={formData.phone}
                 placeholder="+91 ..."
                 onChange={onChangeHandler}
+                required
               />
             </div>
             <div className="space-y-1">
@@ -125,6 +128,7 @@ const AddCollege = () => {
                 value={formData.url}
                 placeholder="https://..."
                 onChange={onChangeHandler}
+                required
               />
             </div>
           </div>
@@ -140,6 +144,7 @@ const AddCollege = () => {
               value={formData.about}
               placeholder="Brief history or features..."
               onChange={onChangeHandler}
+              required
             />
           </div>
 
@@ -150,11 +155,13 @@ const AddCollege = () => {
               </label>
               <input
                 className="w-full px-3 py-2 rounded-md border border-gray-200 focus:outline-none"
-                type="text"
+                type="number"
+                step="any"
                 name="lat"
                 value={formData.lat}
                 placeholder="19.0760"
                 onChange={onChangeHandler}
+                required
               />
             </div>
             <div className="space-y-1">
@@ -163,11 +170,13 @@ const AddCollege = () => {
               </label>
               <input
                 className="w-full px-3 py-2 rounded-md border border-gray-200 focus:outline-none"
-                type="text"
+                type="number"
+                step="any"
                 name="lng"
                 value={formData.lng}
                 placeholder="72.8777"
                 onChange={onChangeHandler}
+                required
               />
             </div>
             <div className="col-span-2 md:col-span-1 space-y-1">
@@ -176,11 +185,12 @@ const AddCollege = () => {
               </label>
               <input
                 className="w-full px-3 py-2 rounded-md border border-gray-200 focus:outline-none"
-                type="text"
+                type="url"
                 name="image"
                 value={formData.image}
                 placeholder="Cloudinary link"
                 onChange={onChangeHandler}
+                required
               />
             </div>
           </div>
@@ -196,6 +206,7 @@ const AddCollege = () => {
               value={formData.address}
               placeholder="Street, Landmark, Pincode"
               onChange={onChangeHandler}
+              required
             />
           </div>
 

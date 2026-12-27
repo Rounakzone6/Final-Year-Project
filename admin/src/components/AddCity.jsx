@@ -8,7 +8,8 @@ const AddCity = () => {
   const [state, setState] = useState("");
   const [image, setImage] = useState("");
 
-  const { loading, setLoading, backendUrl, token } = useContext(AppContext);
+  const { loading, setLoading, backendUrl, token, refreshData } =
+    useContext(AppContext);
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
@@ -34,6 +35,7 @@ const AddCity = () => {
         setName("");
         setState("");
         setImage("");
+        await refreshData();
       } else {
         toast.error(res.data.message);
       }

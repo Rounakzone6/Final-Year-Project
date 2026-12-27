@@ -55,24 +55,24 @@ const Footer = () => {
                 </div>
                 <span>BBD University, Lucknow</span>
               </div>
-              <Link
-                to="tel:+917667991277"
+              <a
+                href="tel:+917667991277"
                 className="flex items-center gap-3 hover:text-white transition-colors group"
               >
                 <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
                   <FaPhoneAlt size={12} />
                 </div>
                 <span>+91-7667991277</span>
-              </Link>
-              <Link
-                to="mailto:rounak@nestify.com"
+              </a>
+              <a
+                href="mailto:rounak@nestify.com"
                 className="flex items-center gap-3 hover:text-white transition-colors group"
               >
                 <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
                   <FaEnvelope size={12} />
                 </div>
                 <span>rounak@nestify.com</span>
-              </Link>
+              </a>
             </div>
           </div>
 

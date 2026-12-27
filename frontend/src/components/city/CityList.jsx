@@ -8,7 +8,7 @@ const CityList = () => {
   return (
     <div className="w-full bg-white border-b border-gray-100 py-2">
       <div className="max-w-[90%] mx-auto">
-        <div className="flex gap-3 justify-items-center md:p-2 overflow-x-hidden">
+        <div className="flex gap-3 md:p-2 overflow-x-auto no-scrollbar">
           {loading
             ? Array.from({ length: 15 }).map((_, index) => (
                 <div
@@ -21,14 +21,12 @@ const CityList = () => {
                   <div className="w-12 h-3 bg-gray-100 rounded animate-pulse" />
                 </div>
               ))
-            : cityList.slice(0, 15).map((city, index) => (
+            : cityList.map((city) => (
                 <NavLink
                   to={`/city/${city._id}`}
                   key={city._id}
                   className={({ isActive }) =>
-                    `flex flex-col items-center gap-1 group transition-all duration-300 ${
-                      index > 4 ? "hidden sm:flex" : "flex"
-                    } ${index > 8 ? "hidden md:flex" : ""} ${
+                    `flex flex-col items-center gap-1 group transition-all duration-300 shrink-0 ${
                       isActive
                         ? "opacity-100 scale-105"
                         : "opacity-80 hover:opacity-100"

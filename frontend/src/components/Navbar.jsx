@@ -92,6 +92,7 @@ const Navbar = () => {
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.path === "/"}
                 onClick={handleNavLinkClick}
                 className={({ isActive }) =>
                   `text-base font-bold py-3 px-4 rounded-xl transition-all ${
@@ -116,17 +117,7 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
-      {contributing && (
-        <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
-          <div
-            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
-            onClick={() => setContributing(false)}
-          ></div>
-          <div className="relative z-10 w-full max-w-2xl bg-white rounded-4xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
-            <Contribute setContributing={setContributing} />
-          </div>
-        </div>
-      )}
+      {contributing && <Contribute setContributing={setContributing} />}
       {isOpen && (
         <div
           className="fixed inset-0 bg-black/20 z-40 lg:hidden"

@@ -75,9 +75,9 @@ const CollegeList = () => {
                   </div>
 
                   <div className="mt-auto">
-                    <button className="w-full bg-blue-50 text-blue-600 py-2.5 rounded-xl font-bold text-sm group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <span className="block text-center w-full bg-blue-50 text-blue-600 py-2.5 rounded-xl font-bold text-sm group-hover:bg-blue-600 group-hover:text-white transition-all">
                       View College Details
-                    </button>
+                    </span>
                   </div>
                 </div>
               </Link>

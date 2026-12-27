@@ -4,11 +4,11 @@ import { logo } from "@/assets";
 import AppContext from "@/contexts/AppContext";
 
 const Navbar = () => {
-  const { token, role, setToken, navigate } = useContext(AppContext);
+  const { token, role, clearSession, navigate } = useContext(AppContext);
 
   const logout = () => {
     if (token) {
-      setToken("");
+      clearSession();
       navigate("/");
     }
   };
@@ -26,10 +26,10 @@ const Navbar = () => {
           />
         </div>
         <div className="flex items-center gap-3 sm:gap-6">
-          {role !== "admin" && (
+          {role === "superadmin" && (
             <Link
               to="/manage"
-              className="text-sm font-semibold text-gray-700 hover:text-black transition-colors hidden sm:block"
+              className="text-xs sm:text-sm font-semibold text-gray-700 hover:text-black transition-colors"
             >
               Manage Admins
             </Link>
@@ -37,7 +37,7 @@ const Navbar = () => {
 
           <button
             onClick={logout}
-            className="px-5 py-2 text-sm font-bold text-white bg-black rounded-full hover:bg-gray-800 transition-all active:scale-95 shadow-sm"
+            className="px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold text-white bg-black rounded-full hover:bg-gray-800 transition-all active:scale-95 shadow-sm"
           >
             Logout
           </button>

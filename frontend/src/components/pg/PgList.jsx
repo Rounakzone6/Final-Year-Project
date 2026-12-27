@@ -1,7 +1,8 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaStar, FaBuilding } from "react-icons/fa";
+import { FaArrowRight, FaBuilding } from "react-icons/fa";
 import AppContext from "@/contexts/AppContext";
+import { formatGenderLabel } from "@/utils/links";
 
 const PgList = () => {
   const { pgList, loading } = useContext(AppContext);
@@ -59,7 +60,7 @@ const PgList = () => {
                   {/* Gender Badge */}
                   <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg shadow-sm">
                     <p className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">
-                      {pg.gender === "male" ? "♂ Boys" : "♀ Girls"}
+                      {formatGenderLabel(pg.gender)}
                     </p>
                   </div>
                   {/* Food Preference Badge */}
@@ -80,10 +81,6 @@ const PgList = () => {
                     <h3 className="font-bold text-lg text-gray-900 leading-tight group-hover:text-blue-600 transition-colors line-clamp-1">
                       {pg.name}
                     </h3>
-                    <div className="flex items-center gap-1 text-orange-500 text-sm font-bold shrink-0">
-                      <FaStar className="size-3" />
-                      <span>4.5</span>
-                    </div>
                   </div>
 
                   <p className="text-sm text-gray-500 flex items-center gap-1 truncate mb-4">

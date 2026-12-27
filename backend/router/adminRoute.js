@@ -23,9 +23,9 @@ adminRoute.get("/list", authSuper, adminList);
 adminRoute.delete("/delete/:id", authSuper, removeAdmin);
 adminRoute.patch("/verify/:id", authAdmin, verifyRequest);
 
-adminRoute.get("/college", authSuper, adminCollegeList);
-adminRoute.get("/hostel", authSuper, adminHostelList);
-adminRoute.get("/pg", authSuper, adminPgList);
-adminRoute.get("/mess", authSuper, adminMessList);
+adminRoute.get("/college", authAdmin, adminCollegeList);
+adminRoute.get("/hostel", authAdmin, adminHostelList);
+adminRoute.get("/pg", authAdmin, adminPgList);
+adminRoute.get("/mess", authAdmin, adminMessList);
 
 export default adminRoute;

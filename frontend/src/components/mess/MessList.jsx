@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaStar, FaUtensils } from "react-icons/fa";
+import { FaArrowRight, FaUtensils } from "react-icons/fa";
 import AppContext from "@/contexts/AppContext";
 
 const MessList = () => {
@@ -79,10 +79,6 @@ const MessList = () => {
                     <h3 className="font-bold text-lg text-gray-900 leading-tight group-hover:text-blue-600 transition-colors line-clamp-1">
                       {mess.name}
                     </h3>
-                    <div className="flex items-center gap-1 text-orange-500 text-sm font-bold shrink-0">
-                      <FaStar className="size-3" />
-                      <span>4.5</span>
-                    </div>
                   </div>
 
                   <p className="text-sm text-gray-500 flex items-center gap-1 truncate mb-4">

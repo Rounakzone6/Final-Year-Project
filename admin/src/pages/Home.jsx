@@ -25,6 +25,7 @@ import AddPg from "@/components/AddPg";
 
 import OwnerList from "./OwnerList";
 import OwnerDetails from "./OwnerDetails";
+import ListingDetails from "./ListingDetails";
 
 const Home = () => {
   return (
@@ -44,10 +45,13 @@ const Home = () => {
             <Route path="/college/:id" element={<CollegeDetails />} />
             <Route path="/college/add" element={<AddCollege />} />
             <Route path="/hostel" element={<Hostel />} />
+            <Route path="/hostel/:id" element={<ListingDetails type="hostel" />} />
             <Route path="/hostel/add" element={<AddHostel />} />
             <Route path="/pg" element={<Pg />} />
+            <Route path="/pg/:id" element={<ListingDetails type="pg" />} />
             <Route path="/pg/add" element={<AddPg />} />
             <Route path="/mess" element={<Mess />} />
+            <Route path="/mess/:id" element={<ListingDetails type="mess" />} />
             <Route path="/mess/add" element={<AddMess />} />
             <Route path="/owner" element={<OwnerList />} />
             <Route path="/owner/:id" element={<OwnerDetails />} />

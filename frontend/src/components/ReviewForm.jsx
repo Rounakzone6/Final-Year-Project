@@ -1,11 +1,12 @@
 import { useContext, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { FaRegStar, FaStar } from "react-icons/fa";
 import axios from "axios";
 import AppContext from "@/contexts/AppContext";
 import ReCAPTCHA from "react-google-recaptcha";
 
-const ReviewForm = () => {
+const ReviewForm = ({ type: propType, entityId: propId, onReviewAdded }) => {
   const [loading, setLoading] = useState(false);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
@@ -14,59 +15,71 @@ const ReviewForm = () => {
     name: "",
     comment: "",
     tag: "",
-    captchaToken: "",
   });
 
   const recaptchaRef = useRef(null);
-  const { backendUrl, location } = useContext(AppContext);
+  const location = useLocation();
+  const { backendUrl } = useContext(AppContext);
+  const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+
   const pathParts = location.pathname.split("/").filter(Boolean);
-  const type = pathParts[0];
-  const id = pathParts[pathParts.length - 1];
+  const type = propType || pathParts[0];
+  const id = propId || pathParts[1];
 
   const onCaptchaChange = (value) => {
-    setCaptchaToken(value);
+    setCaptchaToken(value || "");
+  };
+
+  const resetCaptcha = () => {
+    setCaptchaToken("");
+    recaptchaRef.current?.reset();
   };
 
   const handleInputChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
-    if (rating === 0) return toast.warning("Please select a star rating!");
-    if (!captchaToken) {
-      setLoading(false);
+    if (rating === 0) {
+      return toast.error("Please select a star rating!");
+    }
+    if (recaptchaSiteKey && !captchaToken) {
       return toast.error("Please verify reCAPTCHA");
     }
+
     try {
       setLoading(true);
-      const response = await axios.post(`${backendUrl}/review/new`, {
+      const response = await axios.post(`${backendUrl}/review/add`, {
         type,
         id,
-        ...formData,
+        username: formData.name.trim(),
+        comment: formData.comment.trim(),
+        tag: formData.tag.trim(),
         rating,
+        recaptchaToken: captchaToken,
       });
 
       if (response.data.success) {
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Review submitted!");
         setFormData({ name: "", comment: "", tag: "" });
         setRating(0);
-        setCaptchaToken("");
-        recaptchaRef.current.reset();
+        resetCaptcha();
+        if (onReviewAdded) onReviewAdded(response.data.review);
       } else {
-        toast.error(response.data.message);
+        toast.error(response.data.message || "Could not submit review");
+        resetCaptcha();
       }
     } catch (error) {
-      toast.error(error.message);
-      recaptchaRef.current.reset();
-      setCaptchaToken("");
+      toast.error(error.response?.data?.message || error.message);
+      resetCaptcha();
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="bg-white p-4 mt-2 rounded-4xl border border-slate-100 shadow-sm">
+    <div className="bg-white p-5 rounded-4xl border border-slate-100 shadow-sm">
       <form className="space-y-5" onSubmit={onSubmitHandler}>
         <div>
           <label className="text-[10px] font-black text-slate-400 uppercase ml-1">
@@ -145,14 +158,16 @@ const ReviewForm = () => {
           />
         </div>
 
-        <div className="flex flex-col gap-3 ">
-          <div className="scale-90 md:scale-100 origin-center">
-            <ReCAPTCHA
-              ref={recaptchaRef}
-              sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
-              onChange={onCaptchaChange}
-            />
-          </div>
+        <div className="flex flex-col gap-3 items-center">
+          {recaptchaSiteKey && (
+            <div className="scale-90 md:scale-100 origin-center">
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={recaptchaSiteKey}
+                onChange={onCaptchaChange}
+              />
+            </div>
+          )}
           <button
             className={`w-full py-4 rounded-2xl font-black uppercase text-xs tracking-widest transition-all duration-300 shadow-lg ${
               loading

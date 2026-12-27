@@ -15,7 +15,7 @@ import {
 } from "react-icons/fa";
 
 const Pg = () => {
-  const { token, loading, pgList, setpgList, backendUrl } =
+  const { token, loading, pgList, setPgList, backendUrl } =
     useContext(AppContext);
 
   const removepg = async (id) => {
@@ -29,16 +29,22 @@ const Pg = () => {
       });
       if (res.data.success) {
         toast.success("PG/Flat removed successfully");
-        setpgList((prev) => prev.filter((pg) => pg._id !== id));
+        setPgList((prev) => prev.filter((pg) => pg._id !== id));
+      } else {
+        toast.error(res.data.message || "Failed to remove PG/Flat");
       }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
     }
   };
 
-  const openInMaps = (lng, lat) => {
-    const url = `https://www.google.com/maps?q=${lat},${lng}`;
-    window.open(url, "_blank");
+  const openInMaps = (coordinates) => {
+    if (!Array.isArray(coordinates) || coordinates.length < 2) {
+      toast.error("Coordinates unavailable");
+      return;
+    }
+    const url = `https://www.google.com/maps?q=${coordinates[1]},${coordinates[0]}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -141,12 +147,7 @@ const Pg = () => {
                 </div>
                 <div className="w-full md:w-auto mt-6 md:mt-0">
                   <button
-                    onClick={() =>
-                      openInMaps(
-                        pg.locations.coordinates[0],
-                        pg.locations.coordinates[1]
-                      )
-                    }
+                    onClick={() => openInMaps(pg.locations?.coordinates)}
                     className="w-full md:w-auto flex justify-center items-center gap-2 p-3 md:p-3 text-indigo-500 bg-indigo-50 md:bg-transparent md:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all"
                   >
                     <FaDirections size={20} />

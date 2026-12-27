@@ -1,11 +1,13 @@
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import axios from "axios";
 import AppContext from "@/contexts/AppContext";
 
 const AddPg = () => {
-  const { loading, setLoading, backendUrl, token } = useContext(AppContext);
+  const { loading, setLoading, backendUrl, token, refreshData } =
+    useContext(AppContext);
   const [images, setImages] = useState([]);
+  const fileInputRef = useRef(null);
   const [formData, setFormData] = useState({
     name: "",
     gender: "male",
@@ -26,7 +28,14 @@ const AddPg = () => {
 
   const onImageChange = (e) => {
     if (e.target.files) {
-      setImages(Array.from(e.target.files));
+      const selected = Array.from(e.target.files);
+      if (selected.length > 3) {
+        toast.error("You can upload a maximum of 3 images");
+        e.target.value = "";
+        setImages([]);
+        return;
+      }
+      setImages(selected);
     }
   };
 
@@ -53,7 +62,6 @@ const AddPg = () => {
       const res = await axios.post(`${backendUrl}/pg/add`, data, {
         headers: {
           Authorization: `Bearer ${token}`,
-          "Content-Type": "multipart/form-data",
         },
       });
 
@@ -72,6 +80,8 @@ const AddPg = () => {
           address: "",
         });
         setImages([]);
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        await refreshData();
       } else {
         toast.error(res.data.message);
       }
@@ -183,7 +193,7 @@ const AddPg = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
             <div className="space-y-1">
               <label className="text-sm font-semibold text-slate-700">
-                Food Inclusion
+                Food Type
               </label>
               <select
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-600 outline-none bg-white transition-all"
@@ -191,8 +201,8 @@ const AddPg = () => {
                 value={formData.nonveg}
                 onChange={onChangeHandler}
               >
-                <option value="true">Meals Included</option>
-                <option value="false">No Meals / Self-Cook</option>
+                <option value="true">Veg & Non-Veg</option>
+                <option value="false">Pure Veg</option>
               </select>
             </div>
             <div className="space-y-1">
@@ -247,6 +257,7 @@ const AddPg = () => {
               </span>
             </div>
             <input
+              ref={fileInputRef}
               type="file"
               multiple
               onChange={onImageChange}

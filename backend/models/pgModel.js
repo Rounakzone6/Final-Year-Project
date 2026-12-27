@@ -5,7 +5,7 @@ const pgSchema = new mongoose.Schema(
     name: { type: String, required: true },
     city: { type: mongoose.Schema.Types.ObjectId, ref: "city", required: true },
     college: { type: mongoose.Schema.Types.ObjectId, ref: "college" },
-    image: { type: Array, required: true },
+    image: { type: [String], required: true },
     gender: { type: String, required: true },
     nonveg: { type: Boolean, default: true },
     phone: { type: Number, required: true },
@@ -30,6 +30,6 @@ const pgSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const pgModel = mongoose.models.room || mongoose.model("pg", pgSchema);
+const pgModel = mongoose.models.pg || mongoose.model("pg", pgSchema);
 
 export default pgModel;
