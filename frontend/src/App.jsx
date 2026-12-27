@@ -66,7 +66,6 @@ const App = () => {
           <Route path="city/:id" element={<MessInCity />} />
         </Route>
       </Routes>
-      <Chatbot />
       <Footer />
     </>
   );
